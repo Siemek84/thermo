@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thermo</title>
+<meta name="description" content="Etiketten und Zettel auf dem Nelko PM270 drucken, ohne Hersteller-App.">
+<meta name="theme-color" content="#eceee8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171a16" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Thermo">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <button class="textbtn" id="btnTemplates">Vorlagen</button>
+  <button class="status" id="btnConnect"><span class="dot" id="dot"></span><span id="connText">Verbinden</span></button>
+  <button class="textbtn" id="btnSettings">Optionen</button>
+</header>
+
+<section class="stage" aria-label="Vorschau">
+  <div class="paper" id="paper"><canvas id="preview" width="384" height="240" role="img" aria-label="So wird gedruckt"></canvas></div>
+  <p class="stage-note" id="note" role="status"></p>
+</section>
+
+<main>
+  <div class="notice" id="noBle" hidden>
+    <p><strong>Dieser Browser kann nicht per Bluetooth drucken.</strong> Öffne die Seite auf dem iPhone in der kostenlosen App Bluefy. Gestalten kannst du auch hier.</p>
+    <div class="row">
+      <a class="btn" href="https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055">Bluefy laden</a>
+      <button class="btn" id="btnCopyLink">Link kopieren</button>
+    </div>
+  </div>
+
+  <div class="paperbar">
+    <div class="seg" role="group" aria-label="Papier">
+      <button id="kindCut">Etikett</button><button id="kindRoll">Endlosrolle</button>
+    </div>
+    <label class="check"><input type="checkbox" id="rot"> Quer drehen</label>
+    <label class="mini" id="lenWrap"><span id="lenLabel">Länge</span> <input type="number" id="len" inputmode="numeric" min="13" max="250"> mm</label>
+  </div>
+
+  <div id="blocks"></div>
+
+  <div class="add" role="group" aria-label="Element hinzufügen">
+    <button data-add="sticker" class="main">+ Bilder</button>
+    <button data-add="image">+ Foto</button>
+    <button data-add="text">+ Text</button>
+    <button data-add="jersey">+ Trikot</button>
+    <button data-add="list">+ Liste</button>
+    <button data-add="qr">+ QR-Code</button>
+    <button data-add="date">+ Datum</button>
+    <button data-add="line">+ Linie</button>
+  </div>
+</main>
+
+<footer class="bar">
+  <div class="stepper" role="group" aria-label="Anzahl">
+    <button id="less" aria-label="Weniger">−</button><output id="copies">1</output><button id="more" aria-label="Mehr">+</button>
+  </div>
+  <button class="print" id="btnPrint"><span id="printText">Drucken</span></button>
+</footer>
+
+<dialog id="dlgTemplates" aria-labelledby="tTitle">
+  <div class="dlg-head"><h2 id="tTitle">Vorlagen</h2><button class="textbtn" data-close>Schließen</button></div>
+  <div class="tiles" id="tiles"></div>
+  <h3>Meine Entwürfe</h3>
+  <div class="row savebar"><input id="saveName" placeholder="Name für den aktuellen Entwurf" aria-label="Name"><button class="btn" id="btnSave">Speichern</button></div>
+  <ul class="saved" id="saved"></ul>
+</dialog>
+
+<dialog id="dlgStickers" aria-labelledby="bTitle">
+  <div class="dlg-head"><h2 id="bTitle">Bilder</h2><button class="textbtn" data-close>Schließen</button></div>
+  <button class="btn" id="btnOwn">Eigenes Foto oder Wappen einfügen</button>
+  <div id="stickers"></div>
+  <p class="credit">Bilder: <a href="https://openmoji.org">OpenMoji</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+</dialog>
+
+<dialog id="dlgSettings" aria-labelledby="sTitle">
+  <div class="dlg-head"><h2 id="sTitle">Optionen</h2><button class="textbtn" data-close>Schließen</button></div>
+  <label class="field">Schwärzung <output id="densOut"></output><input type="range" id="density" min="1" max="15"></label>
+  <label class="field">Lücke zwischen Etiketten (mm)<input type="number" id="gap" inputmode="numeric" min="0" max="20"></label>
+  <label class="field">Übertragung
+    <select id="speed"><option value="fast">Schnell</option><option value="normal">Normal</option><option value="safe">Langsam und sicher</option></select>
+    <small>Fehlen Zeilen im Druck oder bleibt er hängen, wähle „Langsam und sicher“.</small></label>
+  <label class="field">Druckformat
+    <select id="format"><option value="app">Standard</option><option value="gray">Alternative A (4 Bit)</option><option value="classic">Alternative B (klassisch)</option></select>
+    <small>Nur ändern, wenn schwarze Balken oder wirre Punkte gedruckt werden.</small></label>
+  <div class="row"><button class="btn" id="btnTest">Testdruck</button><button class="btn" id="btnAny">Drucker nicht gefunden?</button><button class="btn" id="btnDisc">Trennen</button></div>
+  <h3>Protokoll</h3>
+  <pre id="log" tabindex="0"></pre>
+  <button class="btn" id="btnCopyLog">Protokoll kopieren</button>
+</dialog>
+
+<div class="toast" id="toast" role="alert" hidden></div>
+<input type="file" id="file" accept="image/*" hidden>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

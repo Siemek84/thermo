@@ -1,0 +1,2 @@
+vendor/qrcode.js: Copyright (c) 2009 Kazuhiko Arase, MIT-Lizenz (http://www.opensource.org/licenses/mit-license.php)
+js/stickers.js: OpenMoji, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
