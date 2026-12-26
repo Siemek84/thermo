@@ -43,7 +43,7 @@ const settings = { density: 12, gap: 6, speed: 'normal', format: 'app', ...load(
 let copies = 1, current = null;
 const images = new Map();
 const stickers = new Map(STICKERS.flatMap(([, items]) => items.map(([id, name, svg]) => [`sticker:${id}`, {
-  name, url: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="6 6 60 60">${svg}</svg>`),
+  name, url: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="2 2 68 68">${svg}</svg>`),
 }])));
 
 function loadImage(src) {
